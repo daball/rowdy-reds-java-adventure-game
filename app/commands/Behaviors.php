@@ -174,7 +174,6 @@ Router::route('/^\s*([\w\d$_.\[\]]+)\s*=\s*([\w\d$_.\[\]]+)\s*;\s*$/', function 
     case Resolver::PLAYER_LEFT_HAND:
     case Resolver::PLAYER_RIGHT_HAND:
       $itemInHand = $sourceResolver->resolveHandContents($sourceResolver->result());
-      $itemInHand = $sourceResolver->resolveHandContents($sourceResolver->result());
 
       if (!$itemInHand)
         return "Your " . $source->getName() . " is empty.";
@@ -309,7 +308,7 @@ Router::route('/^\s*([\w$_]+[\w\d$_]*)\s*\.\s*lock\s*\(\s*([\w$_]*[\w\d$_\.]*)\s
       return noResult($keyProvided);
     case Resolver::PLAYER_LEFT_HAND:
     case Resolver::PLAYER_RIGHT_HAND:
-      $keyInHand = $resolver->resolveHandContents($keyResolver->result());
+      $keyInHand = $keyResolver->resolveHandContents($keyResolver->result());
       if (!$keyInHand)
         return "Your " . $keyResolution->getName() . " is empty.";
       else
