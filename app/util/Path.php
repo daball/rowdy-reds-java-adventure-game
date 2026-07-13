@@ -43,7 +43,7 @@ final class Path
 	 * @arg $path	The path to normalize
 	 */
 	public static function normalize($path) {
-		return array_reduce(explode('/', $path), create_function('$a, $b', '
+		return array_reduce(explode('/', $path), function($a, $b) {
 			if($a === 0)
 				$a = "/";
 
@@ -54,7 +54,7 @@ final class Path
 				return dirname($a);
 
 			return preg_replace("/\/+/", "/", "$a/$b");
-		'), 0);
+		}, 0);
 	}
 
 	/**
@@ -65,16 +65,17 @@ final class Path
 	 *
 	 * @note		This function works with multi-dimentional arrays recursively.
 	 */
+
 	public static function combine($root, $rel1) {
 		$arguments = func_get_args();
-		return self::normalize(array_reduce($arguments, create_function('$a,$b', '
+		return self::normalize(array_reduce($arguments, function($a, $b) {
 			if(is_array($a))
 				$a = array_reduce($a, "Path::combine");
 			if(is_array($b))
 				$b = array_reduce($b, "Path::combine");
 
 			return "$a/$b";
-		')));
+		}));
 	}
 
 	/**
