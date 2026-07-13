@@ -173,7 +173,9 @@ Router::route('/^\s*([\w\d$_.\[\]]+)\s*=\s*([\w\d$_.\[\]]+)\s*;\s*$/', function 
   switch ($sourceResolver->result()) {
     case Resolver::PLAYER_LEFT_HAND:
     case Resolver::PLAYER_RIGHT_HAND:
-      $itemInHand = Resolver::resolveHandContents($sourceResolver->result());
+      $itemInHand = $sourceResolver->resolveHandContents($sourceResolver->result());
+      $itemInHand = $sourceResolver->resolveHandContents($sourceResolver->result());
+
       if (!$itemInHand)
         return "Your " . $source->getName() . " is empty.";
       else
@@ -296,7 +298,7 @@ Router::route('/^\s*([\w$_]+[\w\d$_]*)\s*\.\s*lock\s*\(\s*([\w$_]*[\w\d$_\.]*)\s
   else switch ($resolver->result()) {
     case Resolver::PLAYER_LEFT_HAND:
     case Resolver::PLAYER_RIGHT_HAND:
-      $itemInHand = Resolver::resolveHandContents($resolver->result());
+      $itemInHand = $resolver->resolveHandContents($resolver->result());
       if (!$itemInHand)
         return "Your " . $keyResolution->getName() . " is empty.";
       else
@@ -307,7 +309,7 @@ Router::route('/^\s*([\w$_]+[\w\d$_]*)\s*\.\s*lock\s*\(\s*([\w$_]*[\w\d$_\.]*)\s
       return noResult($keyProvided);
     case Resolver::PLAYER_LEFT_HAND:
     case Resolver::PLAYER_RIGHT_HAND:
-      $keyInHand = Resolver::resolveHandContents($keyResolver->result());
+      $keyInHand = $resolver->resolveHandContents($keyResolver->result());
       if (!$keyInHand)
         return "Your " . $keyResolution->getName() . " is empty.";
       else
@@ -333,7 +335,7 @@ Router::route('/^\s*([\w$_]+[\w\d$_]*)\s*\.\s*unlock\s*\(\s*([\w$_]*[\w\d$_\.]*)
   else switch ($resolver->result()) {
     case Resolver::PLAYER_LEFT_HAND:
     case Resolver::PLAYER_RIGHT_HAND:
-      $itemInHand = Resolver::resolveHandContents($resolver->result());
+      $itemInHand = $resolver->resolveHandContents($resolver->result());
       if (!$itemInHand)
         return "Your " . $keyResolution->getName() . " is empty.";
       else
@@ -344,7 +346,7 @@ Router::route('/^\s*([\w$_]+[\w\d$_]*)\s*\.\s*unlock\s*\(\s*([\w$_]*[\w\d$_\.]*)
       return noResult($keyProvided);
     case Resolver::PLAYER_LEFT_HAND:
     case Resolver::PLAYER_RIGHT_HAND:
-      $keyInHand = Resolver::resolveHandContents($keyResolver->result());
+      $keyInHand = $keyResolver->resolveHandContents($keyResolver->result());
       if (!$keyInHand)
         return "Your " . $keyResolution->getName() . " is empty.";
       else
@@ -369,7 +371,7 @@ Router::route('/^\s*([\w$_]+[\w\d$_]*)\s*\.\s*open\s*\(\s*\)\s*;\s*$/', function
   else switch ($resolver->result()) {
     case Resolver::PLAYER_LEFT_HAND:
     case Resolver::PLAYER_RIGHT_HAND:
-      $itemInHand = Resolver::resolveHandContents($resolver->result());
+      $itemInHand = $resolver->resolveHandContents($resolver->result());
       if (!$itemInHand)
         return "Your " . $resolution->getName() . " is empty.";
       else
@@ -392,7 +394,7 @@ Router::route('/^\s*([\w$_]+[\w\d$_]*)\s*\.\s*close\s*\(\s*\)\s*;\s*$/', functio
   else switch ($resolver->result()) {
     case Resolver::PLAYER_LEFT_HAND:
     case Resolver::PLAYER_RIGHT_HAND:
-      $itemInHand = Resolver::resolveHandContents($resolver->result());
+      $itemInHand = $resolver->resolveHandContents($resolver->result());
       if (!$itemInHand)
         return "Your " . $resolution->getName() . " is empty.";
       else
@@ -415,7 +417,7 @@ Router::route('/^\s*([\w$_]+[\w\d$_]*)\s*\.\s*wind\s*\(\s*\)\s*;\s*$/', function
   else switch ($resolver->result()) {
     case Resolver::PLAYER_LEFT_HAND:
     case Resolver::PLAYER_RIGHT_HAND:
-      $itemInHand = Resolver::resolveHandContents($resolver->result());
+      $itemInHand = $resolver->resolveHandContents($resolver->result());
       if (!$itemInHand)
         return "Your " . $resolution->getName() . " is empty.";
       else
