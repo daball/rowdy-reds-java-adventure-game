@@ -4,3 +4,4 @@ public/lib
 **/test-results
 **/docs/log
 __player_tablet_cache/
+vendor/
